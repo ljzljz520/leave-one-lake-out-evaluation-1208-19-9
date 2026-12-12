@@ -1,0 +1,15 @@
+{
+  "name": "benthic-eval-screen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Leave-one-lake-out benthic substrate evaluation screen with centralized vs four-seat parallel training.",
+  "scripts": {
+    "start": "node server.mjs",
+    "gen": "node scripts/gen-samples.mjs",
+    "check": "node test/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

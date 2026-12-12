@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>底质评测屏 · 留湖验证</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <h1>底质评测屏</h1>
+            <p>按整座湖留出的底质分类验证 · 集中训练 / 四席并行训练</p>
+          </div>
+        </div>
+        <div class="redline" id="redline" data-state="pending">
+          <span class="dot"></span>
+          <span class="label">红线</span>
+          <strong id="redline-text">待校验</strong>
+        </div>
+      </header>
+
+      <main class="layout">
+        <!-- LEFT COLUMN -->
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>留出湖泊</h2>
+              <span class="hint">5 座样图 · 选中一座整湖留出</span>
+            </div>
+            <div class="lake-list" id="lake-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>训练模式</h2>
+              <span class="hint">20 轮 · 小批 80</span>
+            </div>
+            <div class="mode-switch" id="mode-switch" role="tablist">
+              <button class="mode" role="tab" data-mode="centralized" aria-selected="true">
+                <span class="mode-title">集中训练</span>
+                <span class="mode-sub">单线程串行四席</span>
+              </button>
+              <button class="mode" role="tab" data-mode="parallel" aria-selected="false">
+                <span class="mode-title">四席并行</span>
+                <span class="mode-sub">4 worker 线程</span>
+              </button>
+            </div>
+            <button class="run" id="run">开始训练并评测</button>
+            <div class="progress" id="progress" hidden>
+              <div class="progress-head">
+                <span id="progress-label">准备中…</span>
+                <span id="progress-step" class="mono"></span>
+              </div>
+              <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+            </div>
+            <p class="run-note" id="run-note">
+              两种模式使用同一份按席位序同步的更新协议，结果逐位一致。
+            </p>
+          </section>
+
+          <section class="panel" id="audit-panel">
+            <div class="panel-head">
+              <h2>留湖泄漏审计</h2>
+              <span class="hint" id="audit-verdict">—</span>
+            </div>
+            <dl class="stat-grid" id="audit-stats"></dl>
+            <p class="audit-note" id="audit-note"></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>双模式对比</h2>
+              <span class="hint">需两种模式各跑一次</span>
+            </div>
+            <div id="compare">
+              <p class="empty">先分别运行两种训练模式，这里会核对准确件数与逐格得分差。</p>
+            </div>
+          </section>
+        </aside>
+
+        <!-- MAIN -->
+        <section class="stage">
+          <div class="stage-head">
+            <div>
+              <h2 id="stage-title">—</h2>
+              <p id="stage-sub" class="hint">—</p>
+            </div>
+            <div class="view-switch" id="view-switch">
+              <button data-view="truth" class="chip active">真值</button>
+              <button data-view="centralized" class="chip" disabled>集中结果</button>
+              <button data-view="parallel" class="chip" disabled>并行结果</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="map" width="720" height="720"></canvas>
+            <div class="hover-tip" id="hover-tip" hidden></div>
+          </div>
+
+          <div class="legend" id="legend"></div>
+
+          <div class="summary" id="summary" hidden></div>
+        </section>
+
+        <!-- RIGHT: provenance drawer -->
+        <aside class="drawer" id="drawer" data-open="false">
+          <div class="drawer-empty" id="drawer-empty">
+            <div class="reticle"></div>
+            <p>点击地图上任意一格预测</p>
+            <span>可溯源到它所属的湖泊、裁切坐标与底质判定依据</span>
+          </div>
+          <div class="drawer-body" id="drawer-body" hidden></div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
